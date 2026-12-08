@@ -9,6 +9,9 @@ from zona_api.features.inventory.router import router as inventory_router
 from zona_api.features.purchases.router import router as purchases_router
 from zona_api.features.sales.router import router as sales_router
 from zona_api.features.cash.router import router as cash_router
+from zona_api.features.returns.router import router as returns_router
+from zona_api.features.finance.router import router as finance_router
+from zona_api.features.reports.router import router as reports_router
 from zona_api.features.suppliers.router import router as suppliers_router
 from zona_api.features.users.router import router as users_router
 
@@ -55,6 +58,21 @@ app.include_router(
     cash_router,
     prefix=f"{settings.api_v1_prefix}/cash",
     tags=["Control de caja"],
+)
+app.include_router(
+    returns_router,
+    prefix=f"{settings.api_v1_prefix}/returns",
+    tags=["Devoluciones"],
+)
+app.include_router(
+    finance_router,
+    prefix=f"{settings.api_v1_prefix}/finance",
+    tags=["Finanzas"],
+)
+app.include_router(
+    reports_router,
+    prefix=f"{settings.api_v1_prefix}/reports",
+    tags=["Reportes"],
 )
 
 

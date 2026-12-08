@@ -33,6 +33,9 @@ import { SuppliersPage } from '../pages/SuppliersPage'
 import { PurchasesPage } from '../pages/PurchasesPage'
 import { SalesPage } from '../pages/SalesPage'
 import { CashPage } from '../pages/CashPage'
+import { ReturnsPage } from '../pages/ReturnsPage'
+import { FinancePage } from '../pages/FinancePage'
+import { ReportsPage } from '../pages/ReportsPage'
 
 interface NavigationItem {
   id: ModuleKey
@@ -123,9 +126,9 @@ function AppLayout({ onExit }: AppLayoutProps): JSX.Element {
   // La autorización real también debe validarse en el backend.
   const visibleNavigation = navigation.filter(
     (item) =>
-      item.id !== 'users' ||
       !user ||
-      user.role === 'ADMIN'
+      user.role === 'ADMIN' ||
+      (item.id !== 'users' && item.id !== 'finance' && item.id !== 'reports')
   )
 
   const activeItem =
@@ -181,6 +184,15 @@ function AppLayout({ onExit }: AppLayoutProps): JSX.Element {
     }
     if (activeItem.id === 'cash') {
       return <CashPage />
+    }
+    if (activeItem.id === 'returns') {
+      return <ReturnsPage />
+    }
+    if (activeItem.id === 'finance') {
+      return <FinancePage onNavigate={changeModule} />
+    }
+    if (activeItem.id === 'reports') {
+      return <ReportsPage />
     }
     return (
       <ModulePlaceholder

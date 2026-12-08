@@ -11,6 +11,8 @@ from zona_api.features.suppliers import models as supplier_models  # noqa: F401
 from zona_api.features.purchases import models as purchase_models  # noqa: F401
 from zona_api.features.sales import models as sales_models  # noqa: F401
 from zona_api.features.cash import models as cash_models  # noqa: F401
+from zona_api.features.returns import models as returns_models  # noqa: F401
+from zona_api.features.finance import models as finance_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
