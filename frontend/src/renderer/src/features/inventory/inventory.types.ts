@@ -32,6 +32,7 @@ export interface InventoryProduct {
   description: string | null
   category_id: number
   category_name: string
+  last_supplier_name: string | null
   size: string | null
   color: string | null
   purchase_price: number | string

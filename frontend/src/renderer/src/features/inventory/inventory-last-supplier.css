@@ -1,0 +1,27 @@
+.inventory-last-supplier-cell {
+  max-width: 190px;
+  white-space: normal !important;
+}
+
+.inventory-last-supplier-value {
+  display: inline-block;
+  max-width: 180px;
+  overflow: hidden;
+  color: #596f65;
+  font-size: 10px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.inventory-no-supplier {
+  color: #a0a5ad;
+  font-size: 9px;
+  font-style: italic;
+}
+
+@media (max-width: 1000px) {
+  .inventory-table {
+    min-width: 1080px;
+  }
+}

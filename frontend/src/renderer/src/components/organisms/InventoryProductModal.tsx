@@ -11,6 +11,7 @@ interface InventoryProductModalProps {
   categories: InventoryCategory[]
   onClose: () => void
   onSave: (payload: ProductCreatePayload | ProductUpdatePayload) => Promise<void>
+  initialStockMode?: 'editable' | 'zero'
 }
 
 interface ProductFormState {
@@ -31,7 +32,14 @@ const emptyForm: ProductFormState = {
   purchase_price: '', sale_price: '', initial_stock: '0', min_stock: '0'
 }
 
-export function InventoryProductModal({ mode, product, categories, onClose, onSave }: InventoryProductModalProps): JSX.Element | null {
+export function InventoryProductModal({
+  mode,
+  product,
+  categories,
+  onClose,
+  onSave,
+  initialStockMode = 'editable'
+}: InventoryProductModalProps): JSX.Element | null {
   const [form, setForm] = useState<ProductFormState>(emptyForm)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -66,7 +74,7 @@ export function InventoryProductModal({ mode, product, categories, onClose, onSa
 
     const purchasePrice = Number(form.purchase_price)
     const salePrice = Number(form.sale_price)
-    const initialStock = Number(form.initial_stock)
+    const initialStock = initialStockMode === 'zero' ? 0 : Number(form.initial_stock)
     const minStock = Number(form.min_stock)
     const categoryId = Number(form.category_id)
 
@@ -153,10 +161,24 @@ export function InventoryProductModal({ mode, product, categories, onClose, onSa
             <FormField id="product-min-stock" label="Stock mínimo">
               <TextInput id="product-min-stock" type="number" min="0" step="1" value={form.min_stock} onChange={(event) => setField('min_stock', event.target.value)} required disabled={saving} />
             </FormField>
-            {!isEdit && (
+            {!isEdit && initialStockMode === 'editable' && (
               <FormField id="product-initial-stock" label="Existencia inicial">
-                <TextInput id="product-initial-stock" type="number" min="0" step="1" value={form.initial_stock} onChange={(event) => setField('initial_stock', event.target.value)} required disabled={saving} />
+                <TextInput
+                  id="product-initial-stock"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={form.initial_stock}
+                  onChange={(event) => setField('initial_stock', event.target.value)}
+                  required
+                  disabled={saving}
+                />
               </FormField>
+            )}
+            {!isEdit && initialStockMode === 'zero' && (
+              <p className="inventory-form-hint">
+                La existencia ingresarÃ¡ al inventario cuando confirmes esta compra.
+              </p>
             )}
           </div>
 

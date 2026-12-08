@@ -1,7 +1,7 @@
 import type { JSX } from 'react'
 import { ArrowDownUp, History, Pencil, Power, Shirt } from 'lucide-react'
 import type { InventoryProduct } from '../../features/inventory/inventory.types'
-
+import '../../features/inventory/inventory-last-supplier.css'
 interface InventoryProductTableProps {
   products: InventoryProduct[]
   loading: boolean
@@ -57,6 +57,7 @@ export function InventoryProductTable({
             <th>SKU</th>
             <th>CATEGORÍA</th>
             <th>VARIANTE</th>
+            <th>ÚLTIMO PROVEEDOR</th>
             <th>PRECIO VENTA</th>
             <th>EXISTENCIAS</th>
             <th>ESTADO</th>
@@ -67,7 +68,11 @@ export function InventoryProductTable({
           {products.map((product) => {
             const isLow = product.stock > 0 && product.stock <= product.min_stock
             const isOut = product.stock === 0
-            const stockClass = isOut ? 'inventory-stock-out' : isLow ? 'inventory-stock-low' : 'inventory-stock-ok'
+            const stockClass = isOut
+              ? 'inventory-stock-out'
+              : isLow
+                ? 'inventory-stock-low'
+                : 'inventory-stock-ok'
 
             return (
               <tr key={product.id}>
@@ -87,6 +92,15 @@ export function InventoryProductTable({
                     {product.size || 'Sin talla'} · {product.color || 'Sin color'}
                   </span>
                 </td>
+                <td className="inventory-last-supplier-cell">
+                  {product.last_supplier_name ? (
+                    <span className="inventory-last-supplier-value" title={product.last_supplier_name}>
+                      {product.last_supplier_name}
+                    </span>
+                  ) : (
+                    <span className="inventory-no-supplier">Sin compras registradas</span>
+                  )}
+                </td>
                 <td className="inventory-price">{money(product.sale_price)}</td>
                 <td>
                   <span className={`inventory-stock ${stockClass}`}>
@@ -101,18 +115,39 @@ export function InventoryProductTable({
                 </td>
                 <td>
                   <div className="inventory-row-actions">
-                    <button type="button" title="Ver movimientos" aria-label={`Ver movimientos de ${product.name}`} onClick={() => onHistory(product)}>
+                    <button
+                      type="button"
+                      title="Ver movimientos"
+                      aria-label={`Ver movimientos de ${product.name}`}
+                      onClick={() => onHistory(product)}
+                    >
                       <History size={16} />
                     </button>
                     {isAdmin && (
                       <>
-                        <button type="button" title="Editar prenda" aria-label={`Editar ${product.name}`} onClick={() => onEdit(product)}>
+                        <button
+                          type="button"
+                          title="Editar prenda"
+                          aria-label={`Editar ${product.name}`}
+                          onClick={() => onEdit(product)}
+                        >
                           <Pencil size={16} />
                         </button>
-                        <button type="button" title="Registrar movimiento" aria-label={`Registrar movimiento de ${product.name}`} disabled={!product.is_active} onClick={() => onMovement(product)}>
+                        <button
+                          type="button"
+                          title="Registrar movimiento"
+                          aria-label={`Registrar movimiento de ${product.name}`}
+                          disabled={!product.is_active}
+                          onClick={() => onMovement(product)}
+                        >
                           <ArrowDownUp size={16} />
                         </button>
-                        <button type="button" title={product.is_active ? 'Desactivar prenda' : 'Activar prenda'} aria-label={product.is_active ? `Desactivar ${product.name}` : `Activar ${product.name}`} onClick={() => onToggleStatus(product)}>
+                        <button
+                          type="button"
+                          title={product.is_active ? 'Desactivar prenda' : 'Activar prenda'}
+                          aria-label={product.is_active ? `Desactivar ${product.name}` : `Activar ${product.name}`}
+                          onClick={() => onToggleStatus(product)}
+                        >
                           <Power size={16} />
                         </button>
                       </>

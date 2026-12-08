@@ -168,6 +168,7 @@ class ProductRead(BaseModel):
     description: str | None
     category_id: int
     category_name: str
+    last_supplier_name: str | None = None
     size: str | None
     color: str | None
     purchase_price: Decimal | None = None

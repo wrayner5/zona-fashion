@@ -218,16 +218,7 @@ export function PurchasesPage(): JSX.Element {
       setSuppliers(supplierOptions)
       setProducts(productOptions)
 
-      if (supplierOptions.length === 0) {
-        setError('Primero registra y activa al menos un proveedor.')
-        return
-      }
-
-      if (productOptions.length === 0) {
-        setError('Primero registra y activa al menos una prenda en Inventario.')
-        return
-      }
-
+      // La ventana abre incluso cuando no hay registros: permite crearlos allÃ­ mismo.
       setDraftOpen(true)
     } catch (requestError: unknown) {
       setError(getErrorMessage(requestError))

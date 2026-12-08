@@ -1,0 +1,89 @@
+/* Estilos adicionales para crear registros sin salir de Compras. */
+
+.purchase-supplier-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.purchase-supplier-control .purchase-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.purchase-quick-action {
+  display: inline-flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  color: #9b7077;
+  background: #f8eeee;
+  border: 1px solid #efdddd;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.purchase-quick-action:hover {
+  background: #f3e3e4;
+}
+
+.purchase-quick-action:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.purchase-quick-hint {
+  display: block;
+  margin-top: 6px;
+  color: #9a7480;
+  font-size: 10px;
+}
+
+.purchase-lines-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.purchase-add-line-create {
+  color: #657e71;
+  background: #edf4ef;
+  border: 1px solid #dce9df;
+}
+
+.purchase-add-line-create:hover {
+  background: #e4efe6;
+}
+
+.purchase-add-line:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+/* Estos formularios deben quedar por encima del modal de compra. */
+.purchase-modal-overlay ~ .suppliers-modal-overlay,
+.purchase-modal-overlay ~ .inventory-modal-overlay {
+  z-index: 100 !important;
+}
+
+@media (max-width: 760px) {
+  .purchase-supplier-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .purchase-quick-action {
+    width: 100%;
+  }
+
+  .purchase-lines-actions {
+    width: 100%;
+  }
+}
