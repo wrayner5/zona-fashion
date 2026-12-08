@@ -1,0 +1,13 @@
+export type ModuleKey =
+  | 'dashboard'
+  | 'inventory'
+  | 'sales'
+  | 'cash'
+  | 'suppliers'
+  | 'purchases'
+  | 'returns'
+  | 'finance'
+  | 'users'
+  | 'reports'
+  | 'assistant'
+  | 'settings'

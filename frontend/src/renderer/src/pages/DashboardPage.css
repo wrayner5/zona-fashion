@@ -1,0 +1,111 @@
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.dashboard-shortcuts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-shortcuts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-shortcuts-heading h3 {
+  margin: 6px 0 0;
+  color: #263341;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dashboard-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 230px), 1fr)
+  );
+  gap: 14px;
+}
+
+.dashboard-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e9e2df;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #263341;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-shortcut:hover {
+  border-color: #bd929b;
+  box-shadow: 0 5px 16px rgba(38, 51, 65, 0.07);
+  transform: translateY(-2px);
+}
+
+.dashboard-shortcut:focus-visible {
+  outline: 3px solid rgba(189, 146, 155, 0.35);
+  outline-offset: 3px;
+}
+
+.dashboard-shortcut-icon {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #f7eef0;
+  color: #905f69;
+}
+
+.dashboard-shortcut-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dashboard-shortcut-text strong {
+  color: #263341;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dashboard-shortcut-text span {
+  color: #7c858d;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.dashboard-shortcut > svg:last-child {
+  flex: 0 0 auto;
+  color: #9a858a;
+}
+
+@media (max-width: 600px) {
+  .dashboard-page {
+    gap: 18px;
+  }
+
+  .dashboard-shortcuts {
+    grid-template-columns: 1fr;
+  }
+}

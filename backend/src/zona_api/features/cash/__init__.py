@@ -1,0 +1,1 @@
+"""Cash register management feature."""
