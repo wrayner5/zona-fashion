@@ -109,3 +109,207 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ZF PREMIUM DASHBOARD CHARTS */
+.dashboard-charts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.dashboard-charts-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dashboard-charts-heading h3 {
+  margin: 6px 0 0;
+  color: #302B27;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dashboard-charts-period {
+  color: #7C746B;
+  font-size: 11px;
+}
+
+.dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 15px;
+}
+
+.dashboard-chart-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #E5DED4;
+  border-radius: 13px;
+  background: #FFFEFC;
+  box-shadow: 0 4px 14px rgba(48, 43, 39, .035);
+}
+
+.dashboard-chart-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-chart-card-heading h4 {
+  margin: 0;
+  color: #302B27;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dashboard-chart-card-heading p {
+  margin: 5px 0 0;
+  color: #7C746B;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dashboard-chart-card-heading > strong {
+  color: #85515C;
+  font-size: 15px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.dashboard-chart-line {
+  width: 100%;
+  height: 220px;
+  margin-top: 13px;
+}
+
+.dashboard-chart-stock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  gap: 20px;
+  margin-top: 9px;
+}
+
+.dashboard-stock-donut {
+  position: relative;
+  width: min(52%, 205px);
+  min-width: 145px;
+  height: 205px;
+}
+
+.dashboard-stock-donut-total {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dashboard-stock-donut-total strong {
+  color: #302B27;
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.dashboard-stock-donut-total span {
+  margin-top: 4px;
+  color: #7C746B;
+  font-size: 10px;
+}
+
+.dashboard-stock-legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 105px;
+}
+
+.dashboard-stock-legend-item {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  color: #7C746B;
+  font-size: 11px;
+}
+
+.dashboard-stock-legend-item strong {
+  color: #302B27;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard-stock-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dashboard-chart-placeholder,
+.dashboard-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 175px;
+  color: #8A8177;
+  font-size: 11px;
+  text-align: center;
+}
+
+.dashboard-chart-empty {
+  min-height: 0;
+  margin: -3px 0 0;
+}
+
+.dashboard-charts-error {
+  padding: 14px 16px;
+  border: 1px solid #E6D7C7;
+  border-radius: 10px;
+  background: #F8F1E7;
+  color: #775B3C;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1050px) {
+  .dashboard-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .dashboard-charts-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-charts-period {
+    font-size: 10px;
+  }
+
+  .dashboard-chart-card {
+    padding: 14px;
+  }
+
+  .dashboard-chart-card-heading {
+    flex-direction: column;
+  }
+
+  .dashboard-chart-stock {
+    gap: 8px;
+  }
+
+  .dashboard-stock-donut {
+    min-width: 125px;
+    height: 170px;
+  }
+}

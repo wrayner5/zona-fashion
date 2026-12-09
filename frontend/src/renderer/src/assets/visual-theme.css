@@ -1,0 +1,136 @@
+/* ZF PREMIUM COLOR SYSTEM — color-only override, no geometry/layout changes. */
+:root {
+  --zf-canvas: #F5F2EC;
+  --zf-surface: #FFFEFC;
+  --zf-surface-soft: #EEE8DF;
+  --zf-sidebar: #292622;
+  --zf-sidebar-panel: #39332E;
+  --zf-brand: #85515C;
+  --zf-champagne: #B58F62;
+  --zf-text: #302B27;
+  --zf-muted: #7C746B;
+  --zf-border: #E5DED4;
+  --zf-success: #65816F;
+  --zf-warning: #B58F62;
+  --zf-danger: #A76467;
+
+  --color-navy: #302B27;
+  --color-navy-dark: #292622;
+  --color-rose: #B58F62;
+  --color-rose-dark: #85515C;
+  --color-cream: #F5F2EC;
+  --color-text: #302B27;
+  --color-muted: #7C746B;
+  --color-border: #E5DED4;
+  --ink: #302B27;
+  --muted: #7C746B;
+  --cream: #F5F2EC;
+  --rose: #85515C;
+  --rose-dark: #71414B;
+  --line: #E5DED4;
+  --navy: #292622;
+}
+
+html, body, #root { background: var(--zf-canvas); color: var(--zf-text); }
+.app-shell, .main-area, .page-content { background: var(--zf-canvas); color: var(--zf-text); }
+
+/* Main desktop shell */
+.sidebar { background: var(--zf-sidebar); color: #E9E1D5; }
+.sidebar-brand { border-bottom-color: rgba(233, 225, 213, .13); }
+.sidebar-logo { background: var(--zf-champagne); color: #292622; }
+.sidebar-brand h1 { color: #F7F1E8; }
+.sidebar-brand span, .sidebar-version, .sidebar-version > span:last-child { color: #BEB3A5; }
+.sidebar-section-label { color: #BEB3A5; }
+.nav-item { color: #D2C8BC; }
+.nav-item:hover { color: #FFFDF8; background: rgba(255,255,255,.08); }
+.nav-item-active { color: #342D27; background: #E5D5BB; box-shadow: inset 3px 0 #85515C; }
+.nav-item-active > svg:first-child, .nav-chevron { color: #85515C; }
+.sidebar-help { background: var(--zf-sidebar-panel); border-color: rgba(233,225,213,.10); }
+.help-icon { color: #E4CFAF; background: rgba(255,255,255,.08); }
+.sidebar-help strong { color: #F7F1E8; }
+.sidebar-help span { color: #C7BCAE; }
+.sidebar-help button { color: #E2C49A; }
+.online-dot { background: #82A68C; }
+.topbar { background: rgba(255,254,252,.97); border-bottom-color: var(--zf-border); }
+.breadcrumb { color: #978D82; }
+.topbar-left h2 { color: var(--zf-text); }
+.global-search { color: #8B8177; background: #F5F2EC; border-color: var(--zf-border); }
+.global-search input { color: var(--zf-text); }
+.notification-button { color: #7C746B; border-color: var(--zf-border); }
+.notification-button span { background: var(--zf-brand); }
+.topbar-profile { border-left-color: var(--zf-border); }
+.profile-avatar { color: #71414B; background: #EDE1D9; }
+.profile-data strong { color: var(--zf-text); }
+.profile-data span { color: var(--zf-muted); }
+.exit-preview { color: #7C746B; }
+.exit-preview:hover { color: #85515C; background: #F3E8E6; }
+.mobile-menu, .mobile-close { color: #D2C8BC; }
+.module-search-results { background: var(--zf-surface); border-color: var(--zf-border); }
+.module-search-results button { color: #685F56; border-bottom-color: var(--zf-border); }
+.module-search-results button:hover { color: var(--zf-brand); }
+
+/* Shared module surfaces, forms and tables */
+.page-content { color: var(--zf-text); }
+.page-content :is(.inventory-panel, .inventory-metric-card, .suppliers-panel, .suppliers-summary, .purchases-panel, .purchases-summary, .sales-products-panel, .sales-checkout-panel, .sales-history-panel, .cash-status-card, .cash-panel, .cash-open-card, .users-panel, .users-summary, .ops-panel, .ops-metric) {
+  background-color: var(--zf-surface);
+  border-color: var(--zf-border);
+  box-shadow: 0 4px 16px rgba(48, 43, 39, .035);
+}
+.page-content :is(.inventory-page-heading h1, .suppliers-page-heading h1, .purchases-page-heading h1, .sales-page-heading h1, .cash-page-heading h1, .users-page-heading h1, .ops-heading h1, .dashboard-shortcuts-heading h3, .dashboard-welcome h2, .setup-panel h3) { color: var(--zf-text); }
+.page-content :is(.inventory-page-heading p, .suppliers-page-heading p, .purchases-page-heading p, .sales-page-heading p, .cash-page-heading p, .users-page-heading p, .ops-heading p, .panel-header p) { color: var(--zf-muted); }
+.page-content :is(.inventory-table th, .suppliers-table th, .purchase-table th, .sales-table th, .cash-history-table th, .users-table th, .ops-table th, .dashboard-table th) { color: #82786F; background: #F3EEE7; }
+.page-content :is(.inventory-table td, .suppliers-table td, .purchase-table td, .sales-table td, .cash-history-table td, .users-table td, .ops-table td, .dashboard-table td) { border-bottom-color: #ECE5DC; color: #6F675F; }
+.page-content :is(.inventory-table td strong, .suppliers-primary-info strong, .purchases-table td strong, .purchase-table td strong, .users-table td strong, .ops-table td strong, .dashboard-table td strong) { color: var(--zf-text); }
+.page-content :is(.inventory-filter-field select, .inventory-input, .inventory-textarea, .suppliers-select, .purchases-select, .sales-search input, .cash-form input, .cash-form select, .cash-form textarea, .ops-field input, .ops-field select, .ops-field textarea, .ops-toolbar input, .users-select, .users-search .text-input, .suppliers-search .text-input, .purchases-search .text-input) {
+  color: var(--zf-text);
+  background-color: var(--zf-surface);
+  border-color: var(--zf-border);
+}
+.page-content :is(.inventory-filter-field select:focus, .inventory-input:focus, .inventory-textarea:focus, .suppliers-select:focus, .purchases-select:focus, .cash-form input:focus, .cash-form select:focus, .cash-form textarea:focus, .ops-field input:focus, .ops-field select:focus, .ops-field textarea:focus, .ops-toolbar input:focus, .users-select:focus) {
+  border-color: var(--zf-champagne);
+  box-shadow: 0 0 0 3px rgba(181,143,98,.14);
+}
+.page-content :is(.inventory-primary-button, .app-button, .ops-button-primary, .cash-button-primary, .sales-add-product, .users-button:not(.users-button-secondary), .assistant-send-button) {
+  background-color: var(--zf-brand);
+  border-color: var(--zf-brand);
+  color: #FFFEFC;
+}
+.page-content :is(.inventory-primary-button, .app-button, .ops-button-primary, .cash-button-primary, .sales-add-product, .assistant-send-button):hover:not(:disabled) {
+  background-color: #71414B;
+  border-color: #71414B;
+}
+.page-content :is(.inventory-outline-button, .ops-button, .cash-button, .cash-icon-button, .sales-icon-button, .users-button-secondary) {
+  border-color: #D9CCBC;
+  color: #6A5549;
+}
+.page-content :is(.inventory-outline-button:hover, .ops-button:hover, .cash-icon-button:hover, .sales-icon-button:hover, .users-button-secondary:hover) { background-color: #F3EEE7; }
+.page-content :is(.inventory-notice, .suppliers-notice, .purchases-notice, .sales-notice, .cash-notice, .ops-alert:not(.ops-alert-error)) { background-color: #F7F1E8; border-color: #E8DCCB; color: #775B3C; }
+.page-content :is(.inventory-error, .suppliers-error, .purchases-error, .sales-error, .cash-error, .ops-alert-error) { background-color: #FBF1EF; border-color: #EBD5D1; color: #974F4B; }
+
+/* Semantic status colors */
+.page-content :is(.inventory-stock-ok, .inventory-state.is-active, .suppliers-status-active, .purchase-status-confirmed, .purchase-status-paid, .cash-status-open, .users-status-active, .cash-positive) { color: #55745E; }
+.page-content :is(.inventory-stock-low, .purchase-status-open, .payable-overdue, .cash-closing-expected) { color: #916D3D; }
+.page-content :is(.inventory-stock-out, .purchase-status-cancelled, .cash-negative, .users-status-inactive) { color: #985B5D; }
+.page-content :is(.inventory-product-avatar, .suppliers-avatar, .users-avatar, .metric-icon, .sales-product-icon, .cash-movement-icon, .quick-icon) { background-color: #EEE8DF; color: #85515C; }
+.page-content :is(.inventory-row-actions button, .suppliers-row-actions button, .purchase-row-actions button, .users-row-actions button) { color: #76645B; }
+.page-content :is(.inventory-row-actions button:hover:not(:disabled), .suppliers-row-actions button:hover, .purchase-row-actions button:hover, .users-row-actions button:hover:not(:disabled)) { background-color: #F3EEE7; color: #71414B; }
+.page-content :is(.ops-summary-inline, .ops-tag, .purchases-tab-active, .sales-tab-active, .quick-action:hover) { background-color: #F1E9DE; color: #71414B; }
+.page-content :is(.ops-bar-track, .payment-progress) { background-color: #EEE8DF; }
+.page-content .ops-bar-fill { background-color: #B58F62; }
+
+/* Login retains its layout; only the color treatment changes. */
+.auth-brand-panel, .brand-panel { background: #292622; }
+.auth-content-panel, .login-panel { background: #FFFEFC; }
+.brand-symbol, .brand-logo { color: #E4CFAF; }
+.brand-message h1 em, .brand-message h2 span { color: #D9B98D; }
+.login-heading h2 { color: var(--zf-text); }
+.login-button { background: var(--zf-brand); }
+.login-button:hover { background: #71414B; }
+.login-icon, .setup-panel-icon { background: #EEE8DF; color: var(--zf-brand); }
+
+/* Assistant cards follow the same warm neutral palette. */
+.assistant-page { color: var(--zf-text); }
+.assistant-chat-header, .assistant-welcome, .assistant-inventory-result, .assistant-sales-result, .assistant-purchases-result, .assistant-suppliers-result { background-color: var(--zf-surface); border-color: var(--zf-border); }
+.assistant-message-user { background-color: #F0E5DE; }
+.assistant-suggestion, .assistant-suggestions button { border-color: var(--zf-border); color: #6A5549; }
+.assistant-suggestion:hover, .assistant-suggestions button:hover { background-color: #F3EEE7; }

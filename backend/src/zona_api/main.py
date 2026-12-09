@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from zona_api.core.config import get_settings
+from zona_api.features.assistant.router import router as assistant_router
 from zona_api.features.auth.router import router as auth_router
 from zona_api.features.health.router import router as health_router
 from zona_api.features.inventory.router import router as inventory_router
@@ -73,6 +74,11 @@ app.include_router(
     reports_router,
     prefix=f"{settings.api_v1_prefix}/reports",
     tags=["Reportes"],
+)
+app.include_router(
+    assistant_router,
+    prefix=f"{settings.api_v1_prefix}/assistant",
+    tags=["Asistente IA"],
 )
 
 

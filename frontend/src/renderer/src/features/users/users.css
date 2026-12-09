@@ -551,3 +551,25 @@
     justify-content: space-between;
   }
 }
+
+/* ZF USERS BUTTON FINAL */
+.users-page .users-page-heading > .app-button {
+  position: relative !important;
+  top: 110px !important;
+
+  display: inline-flex !important;
+  flex: 0 0 420px !important;
+  width: 420px !important;
+  min-width: 420px !important;
+  max-width: 420px !important;
+  box-sizing: border-box !important;
+}
+
+/* ZF USERS BUTTON WIDTH OVERRIDE */
+.users-page .users-page-heading .app-button {
+  width: 320px !important;
+  min-width: 870px !important;
+  max-width: 320px !important;
+  flex: 0 0 320px !important;
+  box-sizing: border-box !important;
+}

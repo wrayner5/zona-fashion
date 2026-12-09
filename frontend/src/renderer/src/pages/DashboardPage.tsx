@@ -10,6 +10,7 @@ import {
 import { useAuth } from '../features/auth/AuthContext'
 import type { ModuleKey } from '../types/navigation'
 import './DashboardPage.css'
+import { DashboardCharts } from './DashboardCharts'
 
 interface DashboardPageProps {
   onNavigate: (module: ModuleKey) => void
@@ -76,6 +77,8 @@ export function DashboardPage({
           </p>
         </div>
       </section>
+
+      <DashboardCharts />
 
       <section className="dashboard-shortcuts-section">
         <div className="dashboard-shortcuts-heading">

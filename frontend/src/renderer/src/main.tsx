@@ -7,6 +7,7 @@ import { AuthProvider } from './features/auth/AuthContext'
 // Estilos globales y diseño de la aplicación.
 import './assets/global.css'
 import './assets/dashboard.css'
+import './assets/visual-theme.css'
 
 const rootElement = document.getElementById('root')
 

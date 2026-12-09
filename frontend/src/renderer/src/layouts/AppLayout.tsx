@@ -13,7 +13,6 @@ import {
   Users,
   FileBarChart,
   Bot,
-  Settings,
   Bell,
   Search,
   ChevronRight,
@@ -36,6 +35,7 @@ import { CashPage } from '../pages/CashPage'
 import { ReturnsPage } from '../pages/ReturnsPage'
 import { FinancePage } from '../pages/FinancePage'
 import { ReportsPage } from '../pages/ReportsPage'
+import { AssistantPage } from '../pages/AssistantPage'
 
 interface NavigationItem {
   id: ModuleKey
@@ -59,7 +59,6 @@ const navigation: NavigationItem[] = [
   { id: 'users', label: 'Usuarios', icon: Users },
   { id: 'reports', label: 'Reportes', icon: FileBarChart },
   { id: 'assistant', label: 'Asistente IA', icon: Bot },
-  { id: 'settings', label: 'Configuración', icon: Settings }
 ]
 
 const moduleDescriptions: Record<ModuleKey, string> = {
@@ -193,6 +192,9 @@ function AppLayout({ onExit }: AppLayoutProps): JSX.Element {
     }
     if (activeItem.id === 'reports') {
       return <ReportsPage />
+    }
+    if (activeItem.id === 'assistant') {
+      return <AssistantPage />
     }
     return (
       <ModulePlaceholder
