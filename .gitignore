@@ -24,3 +24,14 @@ release/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Conservar el icono de Windows de ZONA FASHION
+!frontend/build/
+!frontend/build/icon.ico
+
+# Artefactos temporales de empaquetado
+frontend/build/*
+!frontend/build/icon.ico
+backend/packaging/*.spec
+*.backup_*
+*.backup-*

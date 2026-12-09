@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { JSX } from 'react'
-import { BadgeCheck, Shirt } from 'lucide-react'
+import { BadgeCheck } from 'lucide-react'
+import senaLogo from '../../assets/sena-logo.png'
 
 interface AuthTemplateProps {
   children: ReactNode
@@ -11,7 +12,7 @@ export function AuthTemplate({ children }: AuthTemplateProps): JSX.Element {
     <main className="auth-screen">
       <section className="auth-brand-panel" aria-label="Zona Fashion">
         <div className="brand-lockup">
-          <div className="brand-symbol"><Shirt size={27} strokeWidth={1.7} /></div>
+          <div className="brand-symbol"><img src={senaLogo} alt="SENA" width={27} height={27} /></div>
           <span>ZONA <strong>FASHION</strong></span>
         </div>
         <div className="brand-message">
@@ -29,7 +30,7 @@ export function AuthTemplate({ children }: AuthTemplateProps): JSX.Element {
       <section className="auth-content-panel">
         <div className="auth-content">
           <div className="mobile-brand brand-lockup">
-            <div className="brand-symbol"><Shirt size={23} /></div>
+            <div className="brand-symbol"><img src={senaLogo} alt="SENA" width={23} height={23} /></div>
             <span>ZONA <strong>FASHION</strong></span>
           </div>
           {children}

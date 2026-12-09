@@ -17,11 +17,13 @@ import {
   Search,
   ChevronRight,
   LogOut,
-  Shirt,
+
   Menu,
   X,
   type LucideIcon
 } from 'lucide-react'
+
+import senaLogo from '../assets/sena-logo.png'
 
 import { useAuth } from '../features/auth/AuthContext'
 import { DashboardPage } from '../pages/DashboardPage'
@@ -220,7 +222,7 @@ function AppLayout({ onExit }: AppLayoutProps): JSX.Element {
       >
         <div className="sidebar-brand">
           <div className="sidebar-logo">
-            <Shirt size={25} />
+            <img src={senaLogo} alt="SENA" width={25} height={25} />
           </div>
 
           <div>

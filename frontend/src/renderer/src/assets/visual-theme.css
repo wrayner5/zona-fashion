@@ -134,3 +134,19 @@ html, body, #root { background: var(--zf-canvas); color: var(--zf-text); }
 .assistant-message-user { background-color: #F0E5DE; }
 .assistant-suggestion, .assistant-suggestions button { border-color: var(--zf-border); color: #6A5549; }
 .assistant-suggestion:hover, .assistant-suggestions button:hover { background-color: #F3EEE7; }
+
+/* FONDO CHAMPAÑA PARA EL LOGO DEL SENA */
+
+.brand-lockup .brand-symbol,
+.sidebar-brand .sidebar-logo {
+  background: #F4EBDD !important;
+  border: 1px solid #CDBB9D !important;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.brand-lockup .brand-symbol img,
+.sidebar-brand .sidebar-logo img {
+  display: block;
+  object-fit: contain;
+}
